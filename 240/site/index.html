@@ -89,7 +89,11 @@ let D = null, items = [], i = 0, score = 0, rows = [], tries = [], tick = null, 
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const norm = s => String(s).normalize('NFKD').replace(/[^\x00-\x7f]/g, '').toLowerCase().replace(/&/g, ' and ').replace(/[-_/]/g, ' ')
-  .replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ').trim().replace(/^(the|a|an) /, '');
+  .replace(/[^a-z0-9 ]/g, '').replace(/mould/g, 'mold').replace(/aluminium/g, 'aluminum').replace(/centre/g, 'center')
+  .replace(/\s+/g, ' ').trim().replace(/^(the|a|an) /, '');
+const stem = w => w.length > 5 && w.endsWith('ing') ? w.slice(0, -3) : w;   // drilling ~ drill, molding ~ mold
+const stems = s => sing(s).split(' ').map(stem);
+const bag = s => stems(s).sort().join(' ');
 const sing = s => s.split(' ').map(w => w.length > 3 && w.endsWith('s') && !w.endsWith('ss') ? w.slice(0, -1) : w).join(' ');
 const shuffle = a => { a = a.slice(); for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
 const store = {get: k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }};
@@ -114,8 +118,21 @@ function index(groups) {
 }
 function lookup(ix, raw) {
   const n = norm(raw); if (!n) return null;
-  for (const t of [n, n.replace(/ (process|processes|method|operation|operations)$/, '')])
+  for (const t of [n, n.replace(/ (process|processes|method|methods|operation|operations|technique)$/, '')])
     for (const k of [t, sing(t)]) if (ix.idx.has(k)) return {...ix.idx.get(k), fuzzy: false};
+  // Generous matching for public play:
+  // 1) same words in any order ("welding spot" = "spot welding")
+  const nb = bag(n);
+  for (const [k, g] of ix.keys) if (bag(k) === nb) return {...g, fuzzy: false};
+  // 2) the guess contains an accepted phrase plus at most 2 extra words; the longest phrase wins
+  //    ("injection stretch blow molding" -> "stretch blow molding"); the word cap stops list-spamming
+  const words = stems(n), padded = ` ${words.join(' ')} `;
+  let hit = null;
+  for (const [k, g] of ix.keys) {
+    const ks = stems(k).join(' '); if (ks.length < 4) continue;
+    if (padded.includes(` ${ks} `) && words.length - ks.split(' ').length <= 2 && (!hit || ks.length > hit.len)) hit = {g, len: ks.length};
+  }
+  if (hit) return {...hit.g, fuzzy: false};
   if (n.length < 5) return null;
   const lim = n.length <= 8 ? 1 : 2, best = new Map();
   for (const [k, g] of ix.keys) {

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home | Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cardo:wght@400;700&family=EB+Garamond&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="project-style.css">
+    
+    <style>
+        /* === HOMEPAGE SPECIFIC OVERRIDES === */
+        
+        /* Remove the sidebar padding for the homepage */
+        main {
+            padding-left: 0 !important; 
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        main article {
+            margin: 2rem auto !important; /* Centers the box on the page */
+            max-width: 1200px;             /* Keeps lines from getting too long to read */
+            padding-right: 0 !important;  /* Removes the gap kept for sidenotes */
+            width: 95%;                   /* Responsive width */
+            text-align: center;           /* Centers all text inside the article */
+        }
+
+        main article p, 
+        main article ul, 
+        main article h2 {
+            max-width: 650px;              /* Standard comfortable reading width */
+            margin-left: auto !important;  /* Centers the narrowed block */
+            margin-right: auto !important; /* Centers the narrowed block */
+            text-align: center;            /* Keeps text centered within the narrow block */
+            line-height: 1.8;              /* Slightly more breathing room for body text */
+        }
+
+        main article ul {
+            list-style-position: inside;
+            padding: 0;
+        }
+
+        /* Fix the opening image so it doesn't need to compensate for the sidebar */
+        .opening-image {
+            width: 100% !important;
+            margin-left: 0 !important;
+        }
+
+        /* Center the fake-medium title */
+        h1.home-title {
+            text-align: center;
+            font-size: 4.5rem;
+            font-weight: 400;
+            color: #001a29;
+            -webkit-text-stroke: 0.8px #001a29;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            margin-top: 0rem;
+            margin-bottom: 2rem;
+        }
+    /* === PORTFOLIO GALLERY GRID === */
+
+.portfolio-gallery {
+    margin-top: 4rem;
+    width: 100%;       
+    text-align: left;  
+}
+
+.gallery-category {
+    margin-bottom: 3rem;
+}
+
+/* 1. Decreased Section Title Font Size */
+main article h2.gallery-title {
+    max-width: 100%;
+    margin-left: 0 !important;
+    text-align: left;
+    font-size: 1.6rem; /* Decreased from 2.2rem */
+    color: var(--sidebar-color);
+    margin-bottom: 1.5rem;
+}
+
+/* 2. Responsive Grid Setup */
+.project-grid {
+    display: grid;
+    gap: 1.5rem;
+    /* Default for mobile: 1 column */
+    grid-template-columns: 1fr; 
+}
+
+/* For tablets (stacks nicely before going full wide) */
+@media (min-width: 600px) {
+    .project-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* For wide screens (desktop) */
+@media (min-width: 1024px) {
+    /* Puts Technical and Work categories side-by-side */
+    .gallery-top-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem; /* Space between the two categories */
+    }
+
+    /* Force exact columns for specific sections */
+    .project-grid.two-cols {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .project-grid.four-cols {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* 3. The Card and Text Box Formatting */
+.project-card {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    height: 100%; /* Ensures all cards in a row stretch to the same height */
+}
+
+.project-card img {
+    width: 100%;
+    aspect-ratio: 4 / 3; 
+    object-fit: cover;   
+    margin: 0 !important; 
+    display: block; 
+}
+
+.project-caption {
+    padding: 1rem;
+    text-align: center;
+    font-size: 1.1rem;
+    font-family: 'Cardo', serif;
+    background-color: #111111; 
+    color: #f8f3ea;
+    
+    /* Forces the text box to always fill remaining space equally */
+    flex-grow: 1; 
+    display: flex;
+    align-items: center;      /* Vertically centers the text */
+    justify-content: center;  /* Horizontally centers the text */
+    min-height: 80px;         /* Gives an absolute baseline size so all boxes match exactly */
+}
+
+/* Hover Effect */
+.project-card:hover .project-caption {
+    background-color: var(--hover-link-color);
+    color: #ffffff;
+}
+
+/* === NIGHT MODE OVERRIDES FOR GALLERY === */
+body.night-mode main article h2.gallery-title {
+    color: var(--text-color);
+}
+
+body.night-mode .project-caption {
+    background-color: #2a2a2a; 
+}
+
+    </style>
+</head>
+<body>
+
+    <main>
+        <img id="hero-image" src="assets/day-hero.jpg" alt="Welcome to my portfolio" class="opening-image">
+
+        <article>
+            <h1 class="home-title">Welcome to Jim Kemp's Portfolio</h1>
+
+            <p>
+               I'm a mechanical engineering student at Lehigh University who's deeply invested in robotics and automation. This site documents my work experience, personal projects, and extracurriculars. 
+            </p>
+
+            <p>
+                For potential employers, my resume is availible <a href="https://jimkemp.github.io/Kemp_resume_WS26.pdf">at this link </a>. <br> 
+            </p>
+
+            <div class="portfolio-gallery">
+            
+            <div class="gallery-top-row">
+                <section class="gallery-category">
+                    <h2 class="gallery-title">Technical Projects</h2>
+                    <div class="project-grid two-cols">
+                        
+                        <a href="projects_LUSI.html" class="project-card">
+                            <img src="Assets/Thumbnails/LUSI_thumbnail_1.png" alt="Mars Rover">
+                            <div class="project-caption">University Rover Competition</div>
+                        </a>
+
+                        <a href="projects_fireSPD.html" class="project-card">
+                            <img src="Assets/Thumbnails/sdp_thumbnail_1.png" alt="Automated Test">
+                            <div class="project-caption">Firefighting Research Project</div>
+                        </a>
+
+                    </div>
+                </section>
+
+                <section class="gallery-category">
+                    <h2 class="gallery-title">Work Experience</h2>
+                    <div class="project-grid two-cols">
+                        
+                        <a href="Career/pastwork_Teradyne.html" class="project-card">
+                            <img src="Assets/Thumbnails/Teradyne_thumbnail_1.png" alt="Teradyne MIR Pallet Jack">
+                            <div class="project-caption">Intern at Teradyne Mobile Industrial Robotics</div>
+                        </a>
+
+                        <a href="Career/pastwork_FLX.html" class="project-card">
+                            <img src="Assets/Thumbnails/pick_place_thumbnail_1.png" alt="Machines like those used at FLX">
+                            <div class="project-caption">Consulting at FLX Solutions</div>
+                        </a>
+
+                    </div>
+                </section>
+            </div>
+
+            <section class="gallery-category">
+                <h2 class="gallery-title">Personal Projects</h2>
+                <div class="project-grid four-cols">
+                    
+                    <a href="https://www.arsap.org/" class="project-card">
+                        <img src="Assets/Thumbnails/house_thumbnail_1.png" alt="A large stone house">
+                        <div class="project-caption">The House</div>
+                    </a>
+
+                    <a href="projects_raft.html" class="project-card">
+                        <img src="Assets/Thumbnails/raft_thumbnail_1.jpg" alt="A motorized swim platform">
+                        <div class="project-caption">The Raft</div>
+                    </a>
+
+                    <a href="projects_eaglesp.html" class="project-card">
+                        <img src="Assets/Thumbnails/Eagle_project_thumbnail_1.jpg" alt="A library box">
+                        <div class="project-caption">Eagle Scout Project</div>
+                    </a>
+
+                    <a href="about_site.html" class="project-card">
+                        <img src="Assets/Thumbnails/aboutsite_thumbnail_1.png" alt="Javascript code">
+                        <div class="project-caption">Design of this Site</div>
+                    </a>
+
+                </div>
+            </section>
+
+        </div>
+
+        </article>
+    </main>
+
+   <script src="theme.js"></script>
+</body>
+</html>
+
